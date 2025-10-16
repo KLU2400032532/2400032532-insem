@@ -1,0 +1,105 @@
+/* Overall container for the calendar component */
+.calendar-container {
+  width: 90%;
+  max-width: 700px;
+  margin: 2rem auto;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+  background-color: #fff;
+}
+
+.calendar-container h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #333;
+}
+
+/* The 7-column grid for the calendar days */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  text-align: center;
+}
+
+/* Styling for day-of-the-week headers (Sun, Mon, etc.) */
+.calendar-header {
+  font-weight: 600;
+  padding-bottom: 10px;
+  color: #666;
+}
+
+/* Base styling for each day's cell */
+.calendar-day {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 45px;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+  position: relative;
+}
+
+/* Empty cells before the 1st of the month */
+.calendar-day.empty {
+  cursor: default;
+}
+
+/* Hover effect for non-empty days */
+.calendar-day:not(.empty):hover {
+  background-color: #f1f1f1;
+}
+
+/* Styling for the currently selected day */
+.calendar-day.selected {
+  background-color: #007bff;
+  color: white;
+  font-weight: bold;
+}
+
+/* A small dot indicator for days that have an event */
+.calendar-day.has-event::after {
+  content: '';
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #dc3545;
+}
+
+/* Change dot color on selected day for better visibility */
+.calendar-day.selected.has-event::after {
+  background-color: white;
+}
+
+/* Section below the calendar to display event details */
+.event-details {
+  margin-top: 25px;
+  padding-top: 25px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.event-details h3 {
+  margin-bottom: 15px;
+  color: #444;
+}
+
+.event-details ul {
+  list-style: none;
+  padding: 0;
+}
+
+.event-details li {
+  background-color: #f8f9fa;
+  border-left: 5px solid #007bff;
+  padding: 12px 15px;
+  margin-bottom: 10px;
+  border-radius: 4px;
+}
